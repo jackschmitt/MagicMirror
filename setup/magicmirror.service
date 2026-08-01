@@ -1,0 +1,17 @@
+[Unit]
+Description=MagicMirror2 Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=jackschmitt
+WorkingDirectory=/home/jackschmitt/MagicMirror
+ExecStart=/home/jackschmitt/.nvm/versions/node/v22.23.2/bin/node serveronly
+Restart=on-failure
+RestartSec=5
+Environment=NODE_ENV=production
+Environment=PATH=/home/jackschmitt/.nvm/versions/node/v22.23.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+[Install]
+WantedBy=multi-user.target
